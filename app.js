@@ -85,7 +85,7 @@ const tag=s=>`<span class="tag ${s==='Overdue'?'r':['Due soon','Partly paid','Ca
 const bar=(p,cls='',c='')=>`<div class="bar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,p*100)).toFixed(1)}%${c?`;background:var(--c${c})`:''}"></i></div>`;
 const meter=(name,val,p,under,cls='')=>`<div class="m"><div><span>${esc(name)}</span><b>${val}</b></div>${bar(p,cls)}${under?`<span class="soft">${under}</span>`:''}</div>`;
 const none=t=>`<p class="soft">${t}</p>`;
-const panel=(t,b,x='')=>`<section class="panel">${t?`<div class="hd"><h2>${t}</h2>${x}</div>`:''}${b}</section>`;
+const panel=(t,b,x='',p='')=>`<section class="panel" ${p?`data-p="${p}"`:''}>${t?`<div class="hd"><h2>${t}</h2>${x}</div>`:''}${b}</section>`;
 const days=d=>Math.round((d-today())/864e5);
 const dueText=d=>{const n=days(d);return`Due ${dshow(d)}, `+(n<0?`${-n} day${n===-1?'':'s'} late`:n===0?'today':n===1?'tomorrow':`in ${n} days`)};
 const limit=(name,spent,lim)=>lim?meter(name,`${peso(spent)} of ${peso(lim)}`,spent/lim,spent>lim?`${peso(spent-lim)} over your limit`:`${peso(lim-spent)} left`,spent>lim?'r':spent>lim*.8?'a':''):'';
@@ -178,27 +178,33 @@ const inside=(x,a,b)=>x.d&&x.d>=a&&x.d<b;
 const totals=(a,f)=>{const o=new Map;for(const x of a)o.set(f(x),(o.get(f(x))||0)+worth(x));return[...o].filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1])};
 function slices(g,k){const s=g.filter(([n])=>hueOf(n,k)).map(([n,v])=>({n,v,c:hueOf(n,k)})).sort((a,b)=>a.c-b.c),r=sum(g.filter(([n])=>!hueOf(n,k)),x=>x[1]);return r>0?[...s,{n:REST,v:r,c:0}]:s}
 
-const G=['var(--h1),var(--h2) 45%,var(--h3)','#0c8f77,#0a4f5c','#7a55dc,#3b2396','#c2517f,#6d1f55','#47536b,#1c2435'];
+const TURN=[0,24,-26,46,-48]; // how far each card's shimmer turns from the theme colour
+const TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9c1.500 2 1.500 4 0 6M10 7c2.500 3 2.500 7 0 10M14 5c3.500 4 3.500 10 0 14"/></svg>';
+const plate=(attr,i,name,under,amount,foot)=>`<button class="plate" ${attr} style="--t:${TURN[i%TURN.length]}"><header><span>${esc(name)}</span><span class="chip">${TAP}</span></header><span><small>${under}</small><span class="amt" style="display:block">${amount}</span><small>${foot}</small></span></button>`;
+const quick=(attr,i,l)=>`<button ${attr}>${svg(i)}${l}</button>`;
 const WAL={id:'all'};
 const DRAW={
 home(){
   const due=dueBills(),owe=r2(sum(due,b=>b.left)),left=r2(D.fund-owe),t=today(),k=kd(t);
   const mine=D.exp.filter(e=>e.k===k),mo=sum(mine,e=>e.spent),td=sum(D.exp.filter(e=>+e.d===+t),e=>e.spent),yr=sum(D.exp.filter(e=>e.d?.getFullYear()===t.getFullYear()),e=>e.spent);
   const inn=sum(D.inc.filter(x=>x.k===k&&x.type==='Money in'),x=>x.amount);
-  const steps=[!D.started&&act('start','Enter the money you have now','Cash, GCash and bank together','','cash'),!D.cards.length&&act('card','Add your first card','Its limit, statement day and due day','','cards'),!D.limits.some(Boolean)&&act('limits','Set spending limits','Daily, monthly and yearly, plus savings','','check')].filter(Boolean);
+  const steps=[!D.started&&act('start','Enter the money you have now','Cash, GCash and bank together','','cash'),!D.limits.some(Boolean)&&act('limits','Set spending limits','Daily, monthly and yearly, plus savings','','check'),!recall('tour')&&`<button class="row" data-a="tour">${ico('play','a')}<span><b>Take the tour</b><small>See how everything works in a minute</small></span><span></span></button>`].filter(Boolean);
   const ds=Array.from({length:14},(_,i)=>plus(t,i-13)),v=ds.map(d=>sum(D.exp.filter(e=>+e.d===+d),e=>e.spent));
   const by=sp.by;sp.by='cat';const cats=totals(mine,group),parts=slices(cats,'cat');sp.by=by;
   return`<div class="in">${head('Bills tracker')}
-  <div class="hero over"><p>Available fund</p><p class="big">${peso(D.fund)}</p><p>${owe>0?left<0?`${peso(-left)} short for your card bills`:`${peso(left)} left after card bills`:D.cards.length?'No card bills waiting':'Cash, GCash and bank'}</p>
+  <div class="bal"><p>Available fund</p><p class="big">${peso(D.fund).replace(/(\.\d\d)$/,'<span>$1</span>')}</p><p>${owe>0?left<0?`${peso(-left)} short for your card bills`:`${peso(left)} left after card bills`:D.cards.length?'No card bills waiting':'Cash, GCash and bank'}</p></div>
+  ${D.cards.length?`<div class="sub"><h2>Cards</h2><button data-open="card">Add +</button></div><div class="wallet duo" tabindex="0" role="group" aria-label="Your cards">${D.cards.map((c,i)=>{const x=due.find(b=>b.c.id===c.id)||bill(c,k);return plate(`data-card="${esc(c.id)}:${x.k}"`,i,c.name,payable(x)?'To pay':'Total bill',peso(payable(x)?x.left:x.total),payable(x)?`Due ${dshow(x.due)}`:x.status==='Open'?`Closes ${dshow(x.stmt)}`:x.status)}).join('')}${D.cards.length===1?'<button class="plate new" data-open="card">Add a card</button>':''}</div>`:'<button class="plate new" data-open="card" style="width:100%;min-height:96px;margin-bottom:16px">Add your first card</button>'}
+  ${panel('Quick actions',`<div class="qa">${quick('data-q="exp"','cart','Expense')}${quick('data-q="cc"','cards','Card charge')}${quick('data-q="pay"','check','Pay a card')}${quick('data-q="inc"','down','Income')}${quick('data-q="sav"','save','Savings')}${quick('data-open="limits"','pct','Limits')}${quick('data-v="spending"','spending','Charts')}${quick('data-v="setup"','dots','More')}</div>`)}
+  ${steps.length?panel('Get started',steps.join('')):''}
+  ${panel('Latest entries',[...D.exp,...D.cc,...D.inc].sort((a,b)=>N(b.at)-N(a.at)).slice(0,5).map(entry).join('')||none('Tap the plus button to add your first one.'),'<button class="lnk" data-v="spending">View all</button>')}
+  <div class="hero over"><p>Daily spending, last 14 days</p>
   ${chart('c-home',{kind:'line',hero:1,h:76,pts:ds.map((d,i)=>({label:i===13?'Spent today':'Spent '+dshow(d),tick:i===0?dshow(d):i===13?'Today':i===6?dshow(d):''})),series:[{name:'Spent',v}],label:'Daily spending for the last 14 days'})}</div>
   <div class="trio float"><button data-v="income">Money in<b>${peso0(inn)}</b></button><button data-v="spending">Spent<b>${peso0(mo)}</b></button><button data-v="cards">Bills due<b>${peso0(owe)}</b></button></div>
   ${!LOCK.on&&!recall('nolock')?panel('Protect your entries',`<p class="soft">Lock the app with a passcode${hasFace?` and ${FACE}`:''}.</p><div class="acts"><button class="btn" data-a="lock-on">Set up log-in</button><button class="btn q" data-a="lock-later">Not now</button></div>`):''}
   ${stalest()?panel('Back up your entries','<p class="soft">They’re only on this phone, so save a copy somewhere safe.</p><button class="btn w" data-a="backup">Save a backup</button>'):''}
-  ${steps.length?panel('Get started',steps.join('')):''}
   ${panel('Where your money goes',parts.length?donut(parts,null,peso0(mo),LONG[t.getMonth()])+cats.slice(0,3).map(([n,x])=>catRow(n,x,x/sum(cats,c=>c[1]),'cat',true)).join(''):donut([],null,peso(0),LONG[t.getMonth()])+none('Add an expense and it will show up here by category.'),'<button class="lnk" data-v="spending">See more</button>')}
   ${D.cards.length?panel('Bills to pay',due.length?due.map(b=>`<button class="row" data-pay="${esc(b.c.id)}:${b.k}">${ico('cards','a')}<span><b>${esc(b.c.name)}</b><small>${dueText(b.due)}</small></span><span class="n">${peso(b.left)}<br>${tag(b.status)}</span></button>`).join('')+none('Tap a bill to record a payment.'):none('You’re all paid up.')):''}
-  ${D.limits[1]?panel(LONG[t.getMonth()]+' limit',gauge(mo/D.limits[1],peso(mo),mo>D.limits[1]?peso(mo-D.limits[1])+' over':`${peso(D.limits[1]-mo)} left of ${peso0(D.limits[1])}`,heat(mo/D.limits[1]))+(D.limits[0]||D.limits[2]?'<div style="height:18px"></div>':'')+limit('Today',td,D.limits[0])+limit('Year '+t.getFullYear(),yr,D.limits[2]),'<button class="lnk" data-open="limits">Change</button>'):D.limits.some(Boolean)?panel('Spending limits',limit('Today',td,D.limits[0])+limit('Year '+t.getFullYear(),yr,D.limits[2])):''}
-  ${panel('Latest entries',[...D.exp,...D.cc,...D.inc].sort((a,b)=>N(b.at)-N(a.at)).slice(0,5).map(entry).join('')||none('Tap the plus button to add your first one.'))}</div>`;
+  ${D.limits[1]?panel(LONG[t.getMonth()]+' limit',gauge(mo/D.limits[1],peso(mo),mo>D.limits[1]?peso(mo-D.limits[1])+' over':`${peso(D.limits[1]-mo)} left of ${peso0(D.limits[1])}`,heat(mo/D.limits[1]))+(D.limits[0]||D.limits[2]?'<div style="height:18px"></div>':'')+limit('Today',td,D.limits[0])+limit('Year '+t.getFullYear(),yr,D.limits[2]),'<button class="lnk" data-open="limits">Change</button>'):D.limits.some(Boolean)?panel('Spending limits',limit('Today',td,D.limits[0])+limit('Year '+t.getFullYear(),yr,D.limits[2])):''}</div>`;
 },
 spending(){
   const S=span(sp.range,sp.at),base=sp.src==='exp'?D.exp:D.cc,cur=base.filter(x=>inside(x,S.a,S.b)&&worth(x)),k=sp.by==='cat'?'cat':sp.src;
@@ -228,9 +234,8 @@ spending(){
 cards(){
   if(WAL.id!=='all'&&!D.cards.some(c=>c.id===WAL.id))WAL.id='all';
   const b=D.cards.map(c=>bill(c,month));
-  const plate=(id,g,n,a,st,l)=>`<button class="plate" data-w="${esc(id)}" style="--g:${g}"><header><span>${esc(n)}</span><span class="chip"></span></header><span><span style="font-size:14px">Total bill</span><span class="amt" style="display:block">${peso(a)}</span><span style="font-size:14px">${l}</span></span></button>`;
   return`<div class="in">${head('Cards')}${stepper(kname(month))}
-  ${D.cards.length?`<div class="wallet" id="wallet" tabindex="0" role="group" aria-label="Your cards">${plate('all',G[0],D.cards.length===1?'All cards':`All ${D.cards.length} cards`,sum(b,x=>x.total),'',`${peso(sum(b,x=>x.left))} still to pay`)}${b.map((x,i)=>plate(x.c.id,G[(i+1)%G.length],x.c.name,x.total,x.status,payable(x)?dueText(x.due):`${x.status}, due ${dshow(x.due)}`)).join('')}</div>
+  ${D.cards.length?`<div class="wallet" id="wallet" tabindex="0" role="group" aria-label="Your cards">${plate('data-w="all"',0,D.cards.length===1?'All cards':`All ${D.cards.length} cards`,'Total bill',peso(sum(b,x=>x.total)),`${peso(sum(b,x=>x.left))} still to pay`)}${b.map((x,i)=>plate(`data-w="${esc(x.c.id)}"`,i,x.c.name,'Total bill',peso(x.total),payable(x)?dueText(x.due):`${x.status}, due ${dshow(x.due)}`)).join('')}</div>
   <div class="dots"><button data-w-step="-1" aria-label="Previous card">‹</button><span id="wpos"></span><button data-w-step="1" aria-label="Next card">›</button></div><div id="cd">${cardDetail()}</div>`:`<button class="plate new" data-open="card" style="width:100%;margin-bottom:16px">Add your first card</button>`}</div>`;
 },
 income(){
@@ -251,10 +256,11 @@ setup(){
   return`<div class="in">${head('Set up')}
   ${panel('Your cards',(D.cards.map(c=>act('card:'+esc(c.id),c.name,`Closes on day ${c.stmt}, due on day ${c.due}`,c.limit?peso0(c.limit):'','cards')).join('')||none('No cards yet.'))+'<button class="btn q w" data-open="card" style="margin-top:8px">Add a card</button>')}
   ${panel('Money',act('start','Set my starting balance','What you have now in cash, GCash and bank','','cash')+act('limits','Limits and savings goal',D.limits[1]?`${peso(D.limits[1])} a month`:'Not set yet','','check'))}
-  ${panel('Log-in',LOCK.on?`<p class="soft">The app asks for your passcode when you open it, or after a minute away. Your entries are encrypted on this phone.</p>${hasFace||LOCK.face?`<button class="btn ${LOCK.face?'q':''} w" data-a="${LOCK.face?'face-off':'face-on'}">${LOCK.face?'Turn off':'Turn on'} ${FACE}</button>`:''}<button class="btn q w" data-a="lock-now" style="margin-top:8px">Lock now</button><button class="btn q w" data-a="code-new" style="margin-top:8px">Change passcode</button><button class="btn q w" data-a="lock-off" style="margin-top:8px">Turn off the lock</button>`:`<p class="soft">Lock the app with a passcode${hasFace?` and ${FACE}`:''}, so nobody else can see your entries.</p><button class="btn w" data-a="lock-on">Set a passcode</button>`)}
-  ${panel('Look',`<div class="seg" role="group" aria-label="Light or dark">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button data-mode="${v}" aria-pressed="${v===theme.mode()}">${l}</button>`).join('')}</div><p class="soft" style="margin:8px 0 0">Automatic follows your phone’s setting.</p><div class="swatch" role="group" aria-label="Color theme">${theme.COLORS.map(([v,l])=>`<button data-color="${v}" aria-pressed="${v===theme.color()}"><i></i>${l}</button>`).join('')}</div>`)}
+  ${panel('Log-in',LOCK.on?`<p class="soft">The app asks for your passcode when you open it, or after a minute away. Your entries are encrypted on this phone.</p>${hasFace||LOCK.face?`<button class="btn ${LOCK.face?'q':''} w" data-a="${LOCK.face?'face-off':'face-on'}">${LOCK.face?'Turn off':'Turn on'} ${FACE}</button>`:''}<button class="btn q w" data-a="lock-now" style="margin-top:8px">Lock now</button><button class="btn q w" data-a="code-new" style="margin-top:8px">Change passcode</button><button class="btn q w" data-a="lock-off" style="margin-top:8px">Turn off the lock</button>`:`<p class="soft">Lock the app with a passcode${hasFace?` and ${FACE}`:''}, so nobody else can see your entries.</p><button class="btn w" data-a="lock-on">Set a passcode</button>`,'','login')}
+  ${panel('Look',`<div class="seg" role="group" aria-label="Light or dark">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button data-mode="${v}" aria-pressed="${v===theme.mode()}">${l}</button>`).join('')}</div><p class="soft" style="margin:8px 0 0">Automatic follows your phone’s setting.</p><div class="swatch" role="group" aria-label="Color theme">${theme.COLORS.map(([v,l])=>`<button data-color="${v}" aria-pressed="${v===theme.color()}"><i></i>${l}</button>`).join('')}</div>`,'','look')}
+  ${panel('Help',`<button class="row" data-a="tour">${ico('play','a')}<span><b>Take the tour</b><small>A quick look at how to use the app</small></span><span></span></button>`)}
   ${panel('Lists',act('lists','Categories and income sources',`${D.cats.length} categories, ${D.sources.length} sources`))}
-  ${panel('Backup',`<p class="soft">Your entries are only on this phone. If it’s lost, or you delete the app, a backup is the only way to get them back. ${recall('backup')?'Last backup: '+dshow(day(recall('backup')))+'.':'You haven’t made one yet.'}</p><button class="btn w" data-a="backup">Save a backup</button><label class="btn q w" style="display:grid;place-items:center;margin-top:8px;cursor:pointer;color:var(--ink);font-size:16px" for="restore-file">Restore from a backup<input type="file" id="restore-file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label><button class="btn q w" data-a="csv" style="margin-top:8px">Export for Excel</button><p class="soft" style="margin:12px 0 0">Backup files aren’t locked with a password, so keep them private.</p>`)}
+  ${panel('Backup',`<p class="soft">Your entries are only on this phone. If it’s lost, or you delete the app, a backup is the only way to get them back. ${recall('backup')?'Last backup: '+dshow(day(recall('backup')))+'.':'You haven’t made one yet.'}</p><button class="btn w" data-a="backup">Save a backup</button><label class="btn q w" style="display:grid;place-items:center;margin-top:8px;cursor:pointer;color:var(--ink);font-size:16px" for="restore-file">Restore from a backup<input type="file" id="restore-file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label><button class="btn q w" data-a="csv" style="margin-top:8px">Export for Excel</button><p class="soft" style="margin:12px 0 0">Backup files aren’t locked with a password, so keep them private.</p>`,'','backup')}
   ${panel('Privacy','<p class="soft">Everything you enter stays on this device. The app has no account and sends nothing to anyone, including the person who shared it with you.</p><button class="btn d w" data-a="erase">Erase everything</button>')}</div>`;
 }};
 const peso0=n=>Math.abs(n)>=1e6?peso(n).replace(/\.\d\d$/,''):Math.abs(n%1)<.005||Math.abs(n)>=1e5?peso(Math.round(n)).replace('.00',''):peso(n);
@@ -391,6 +397,43 @@ async function csv(){
   try{await dl.save({filename:`bills-tracker-${iso(today())}.csv`,data:'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')})}catch{toast('The file wasn’t saved.')}
 }
 
+/* ---------- guided tour ---------- */
+// Each stop: the screen, the part to light up, and what to say about it
+const STOPS=[
+  ['home','','Welcome to Bills tracker','This short tour shows you around. Nothing is changed while you look, and you can skip it at any time.'],
+  ['home','.bal','Your available fund','This is the money you have now. Set your starting balance once, and it moves up with income and down with what you spend or pay.'],
+  ['home','#add','Add an entry','Tap the plus button whenever you spend or get paid. Choose Expense, Card or Income, type the amount and save.'],
+  ['home','.qa','Quick actions','Shortcuts to the things you do most, like paying a card or moving money to savings.'],
+  ['cards','.wallet,.plate.new','Your credit cards','Add each card with its limit, statement day and due day. Swipe between them to see the bill, how much credit you’ve used, and to record a payment.'],
+  ['spending','#c-sp','See where money goes','Switch between week, month and year. Touch the chart to read a day, or tap a category below it to see only that.'],
+  ['income','#c-in','Income and savings','Compare money in with money out over six months, and follow your savings goal further down.'],
+  ['setup','[data-p=login]','Lock it','Set a passcode, and Face ID if your phone has it. A forgotten passcode can’t be recovered, so choose one you’ll remember.'],
+  ['setup','[data-p=look]','Make it yours','Choose light or dark, and pick a color.'],
+  ['setup','[data-p=backup]','Keep a backup','Your entries are only on this phone. Save a backup now and then, and keep the file somewhere private.']
+];
+let tourN=0;const tour=document.createElement('dialog');tour.id='tour';tour.setAttribute('aria-labelledby','tour-h');tour.innerHTML='<i></i><section></section>';document.body.append(tour);
+function tourAt(n){
+  if(!D||PAD)return;if(n>=STOPS.length)return tourEnd();
+  tourN=Math.max(0,n);const[v,q,t,p]=STOPS[tourN],last=tourN===STOPS.length-1;
+  if(view!==v)go(v);
+  tour.lastChild.innerHTML=`<span class="soft">${tourN+1} of ${STOPS.length}</span><h2 id="tour-h">${t}</h2><p aria-live="polite">${p}</p><footer>${last?'':'<button class="lnk" data-a="tour-end">Skip</button>'}${tourN?`<button class="btn q" data-a="tour-back" ${last?'style="margin-right:auto"':''}>Back</button>`:''}<button class="btn" data-a="tour-next" autofocus>${last?'Done':tourN?'Next':'Start'}</button></footer>`;
+  if(!tour.open)tour.showModal();tour.querySelector('.btn:not(.q)').focus();tourPlace(true);
+}
+function tourPlace(scroll){
+  if(!tour.open)return;const q=STOPS[tourN][1],e=q&&$(q),m=$('#main'),hole=tour.firstChild,box=tour.lastChild,H=innerHeight,h=box.offsetHeight;
+  if(!e){hole.style.cssText='left:50%;top:50%;width:0;height:0;opacity:1;box-shadow:0 0 0 200vmax #04071ac7';box.style.top=(H-h)/2+'px';return}
+  if(scroll&&m.contains(e)){const r=e.getBoundingClientRect();m.scrollTop+=r.top-Math.max(70,(H-h-r.height)/3)}
+  const r=e.getBoundingClientRect(),top=Math.max(6,r.top-8),bottom=Math.min(H-6,r.bottom+8),left=Math.max(6,r.left-8),right=Math.min(innerWidth-6,r.right+8);
+  hole.style.cssText=`left:${left}px;top:${top}px;width:${right-left}px;height:${bottom-top}px${q==='#add'?';border-radius:50%':''}`;
+  // Under the lit part if there's room, else above it, else at the bottom
+  box.style.top=(bottom+14+h<=H-10?bottom+14:top-14-h>=10?top-14-h:H-h-16)+'px';
+}
+function tourEnd(){keep('tour','1');tour.close();if(!PAD&&D)go('home')}
+tour.addEventListener('cancel',e=>{e.preventDefault();tourEnd()});
+addEventListener('resize',()=>tourPlace());
+// People opening the app for the first time get the tour on its own
+function firstTour(){if(!recall('tour')&&!D.started&&!D.cards.length&&!D.exp.length&&!dlg.open&&!tour.open){view='home';tourAt(0)}}
+
 /* ---------- events ---------- */
 function go(v){view=v;more=30;if(v!=='setup')try{history.replaceState(null,'','#'+v)}catch{}draw(true)}
 document.addEventListener('click',e=>{
@@ -416,6 +459,8 @@ document.addEventListener('click',e=>{
   if(d.s){sp.at=shift(sp.range,from(sp.range,sp.at),+d.s);more=30;return draw()}
   if(d.jump!=null){Object.assign(sp,{src:'exp',by:'cat',range:'m',at:today(),pick:d.jump});return go('spending')}
   if(d.g!=null)return choose(d.g);
+  if(d.card){const[id,k]=d.card.split(':');WAL.id=id;month=+k;return go('cards')}
+  if(d.q)return openForm(d.q==='sav'?blankForm('inc',{type:'To savings'}):d.q==='pay'?blankForm('cc',{type:'Payment'}):blankForm(d.q));
   if(d.w)return wgo(d.w);
   if(d.wStep){const w=[...$('#wallet').children],i=w.findIndex(c=>c.dataset.w===WAL.id)+ +d.wStep;return w[i]&&wgo(w[i].dataset.w)}
   if(d.open)return openThing(d.open);
@@ -460,14 +505,14 @@ async function enter(){
   LOCK=g;if(!g.open)return logIn();
   hasFace=await store.guard.canFace();
   PAD=null;$('nav').hidden=false;col=store.col;dl=store;sub?.();
-  sub=col.onSnapshot(s=>{if(PAD)return;sure=true;D=build(s.docs);draw();if(held){F=held;held=null;drawForm()}},e=>e?.code==='locked'?enter():cant());
+  sub=col.onSnapshot(s=>{if(PAD)return;sure=true;D=build(s.docs);draw();if(tour.open)tourPlace();else if(!held)firstTour();if(held){F=held;held=null;drawForm()}},e=>e?.code==='locked'?enter():cant());
 }
 /* ---------- log-in ---------- */
 let LOCK={},PAD=null,hasFace=false,away=0;
 const FACE=iPhone?'Face ID':'fingerprint or face unlock',LEN=6;
 // One passcode screen. done(code) gives back a sentence when something is wrong.
 function pad(o){
-  PAD={code:'',busy:false,...o};sub?.();sub=null;D=null;$('nav').hidden=true;$('#toast').hidden=true;if(dlg.open)dlg.close();
+  PAD={code:'',busy:false,...o};sub?.();sub=null;D=null;$('nav').hidden=true;$('#toast').hidden=true;if(tour.open)tour.close();if(dlg.open)dlg.close();
   const k=n=>`<button data-n="${n}">${n}</button>`;
   $('#main').innerHTML=`<div class="in pad"><img src="icons/icon-192.png" alt=""><h1>${esc(o.title)}</h1><p id="pad-t">${esc(o.text||'')}</p><div class="pin" id="pin" role="img"></div><p class="err" id="pad-e" role="alert"></p>
   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(k).join('')}${o.face?`<button data-a="face" class="sm">${iPhone?'Face ID':'Unlock'}</button>`:'<span></span>'}${k(0)}<button data-n="back" class="sm" aria-label="Delete last number">Delete</button></div>
@@ -512,6 +557,7 @@ const confirmCode=(title,then)=>pad({title,text:'Enter your current passcode',ca
 const sheet=(h,p,btn,a,x='')=>{dlg.innerHTML=`<form><header><h2 id="dlg-h">${h}</h2><button type="button" data-a="close">Cancel</button></header>${p}<button type="button" class="btn ${x}" data-a="${a}">${btn}</button></form>`;if(!dlg.open)dlg.showModal()};
 let rawKey=null; // held only between setting a passcode and the Face ID question
 const ACT={
+  tour(){tourAt(0)},'tour-next'(){tourAt(tourN+1)},'tour-back'(){tourAt(tourN-1)},'tour-end'(){tourEnd()},
   'lock-on'(){sheet('Lock the app',`<p>You’ll choose a 6-number passcode${hasFace?`, then you can add ${FACE}`:''}. Your entries will be encrypted on this phone.</p><p><b>There’s no way to recover a forgotten passcode.</b> You’d have to erase the app and restore a backup, so save a backup first and keep it somewhere private.</p><button type="button" class="btn q" data-a="backup">Save a backup</button>`,'Choose a passcode','lock-go')},
   'lock-go'(){newCode('Choose a passcode',async a=>{const raw=await store.guard.create(a);keep('tries','0');await enter();if(hasFace){rawKey=raw;sheet(`Use ${FACE} too?`,`<p>Open the app with ${FACE} instead of typing your passcode. ${iPhone?'Your iPhone will ask to save a passkey for Bills tracker. That’s how the app uses Face ID.':'Your device will ask to save a passkey for Bills tracker.'}</p>`,`Turn on ${FACE}`,'face-go')}else toast('The app is locked with your passcode')})},
   async 'face-go'(){const raw=rawKey;rawKey=null;if(!raw)return closeForm();
