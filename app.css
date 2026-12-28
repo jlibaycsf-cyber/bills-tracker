@@ -164,3 +164,5 @@ textarea{padding:12px;line-height:1.5;resize:vertical}
 #splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 40px #0a143a40}#splash b{font-size:24px;font-weight:800}
 @keyframes splash{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}}
+button.back{display:block;margin:-6px 0 0;color:light-dark(var(--link),#fff)}
+.plate.new small{color:inherit;margin-top:4px}
