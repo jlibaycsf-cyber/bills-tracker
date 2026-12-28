@@ -69,7 +69,7 @@ const dueBills=()=>{const k=kd(today());return D.cards.flatMap(c=>[k-1,k].map(m=
 
 /* ---------- drawing ---------- */
 const ICON={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',cards:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',spending:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.500A9 9 0 0 1 20.500 8H16z"/>',income:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M16 13.500h1"/>',
- cart:'<path d="M3 4h2l2.500 11h10l2-8H6"/><circle cx="9" cy="19" r="1.300"/><circle cx="16" cy="19" r="1.300"/>',food:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 4-4 8h4"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17" r="1.500"/><circle cx="16" cy="17" r="1.500"/>',bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',bag:'<path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/>',play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',heart:'<path d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/>',plane:'<path d="m3 13 18-9-6 17-4-7z"/>',book:'<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/>',pct:'<path d="M5 19 19 5"/><circle cx="7.500" cy="7.500" r="2.500"/><circle cx="16.500" cy="16.500" r="2.500"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M5.500 6c4 3 4 9 0 12M18.500 6c-4 3-4 9 0 12"/>',dots:'<circle cx="6" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18" cy="12" r="1.200"/>',cash:'<rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',phone:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-7 8-7s8 2 8 7"/>',check:'<path d="m5 12 5 5 9-10"/>',down:'<path d="M12 4v14M6 12l6 6 6-6"/>',save:'<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/>'};
+ cart:'<path d="M3 4h2l2.500 11h10l2-8H6"/><circle cx="9" cy="19" r="1.300"/><circle cx="16" cy="19" r="1.300"/>',food:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 4-4 8h4"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17" r="1.500"/><circle cx="16" cy="17" r="1.500"/>',bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',bag:'<path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/>',play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',heart:'<path d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/>',plane:'<path d="m3 13 18-9-6 17-4-7z"/>',book:'<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/>',pct:'<path d="M5 19 19 5"/><circle cx="7.500" cy="7.500" r="2.500"/><circle cx="16.500" cy="16.500" r="2.500"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M5.500 6c4 3 4 9 0 12M18.500 6c-4 3-4 9 0 12"/>',dots:'<circle cx="6" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18" cy="12" r="1.200"/>',cash:'<rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>',phone:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-7 8-7s8 2 8 7"/>',check:'<path d="m5 12 5 5 9-10"/>',down:'<path d="M12 4v14M6 12l6 6 6-6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>',moon:'<path d="M20 14A8.500 8.500 0 0 1 10 4a8.500 8.500 0 1 0 10 10z"/>',save:'<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||ICON.dots}</svg>`;
 const KEY=[[/grocer|market/i,'cart'],[/din|food|drink|coffee|restau/i,'food'],[/transp|fuel|car|gas/i,'car'],[/bill|util|electric|water/i,'bolt'],[/shop|cloth/i,'bag'],[/subscr|stream/i,'play'],[/health|medic/i,'heart'],[/travel|flight/i,'plane'],[/educ|school/i,'book'],[/install/i,'cal'],[/bank|fee|interest/i,'pct'],[/sport|gym/i,'ball'],[/gcash/i,'phone'],[/debit|credit card/i,'cards'],[/^cash/i,'cash'],[/borrow/i,'person']];
 const iconFor=n=>(KEY.find(([r])=>r.test(n||''))||[0,'dots'])[1];
@@ -79,7 +79,7 @@ function drawNav(){
   const b=v=>`<button data-v="${v}" ${v===view?'aria-current="page"':''}>${svg(v)}${LABEL[v]}</button>`;
   $('#nav').innerHTML=b('home')+b('cards')+`<button id="add" aria-label="Add an entry" ${D?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`+b('spending')+b('income');
 }
-const head=t=>`<div class="top"><h1>${t}</h1>${view==='setup'?'<button data-v="home">Done</button>':'<button data-v="setup">Set up</button>'}</div>${stale?'<p class="soft">Can’t reach your data right now. This may be out of date.</p>':''}`;
+const head=t=>`<div class="top"><h1>${t}</h1><div><button class="sq" data-mode="${theme.dark()?'light':'dark'}" aria-label="Switch to ${theme.dark()?'light':'dark'} mode">${svg(theme.dark()?'sun':'moon')}</button>${view==='setup'?'<button data-v="home">Done</button>':'<button data-v="setup">Set up</button>'}</div></div>${stale?'<p class="soft">Can’t reach your data right now. This may be out of date.</p>':''}`;
 const stepper=(l,a='m')=>`<div class="step"><button data-${a}="-1" aria-label="Previous">‹</button><b>${l}</b><button data-${a}="1" aria-label="Next">›</button></div>`;
 const tag=s=>`<span class="tag ${s==='Overdue'?'r':['Due soon','Partly paid','Carried over'].includes(s)?'a':s==='Paid'?'g':''}">${esc(s)}</span>`;
 const bar=(p,cls='',c='')=>`<div class="bar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,p*100)).toFixed(1)}%${c?`;background:var(--c${c})`:''}"></i></div>`;
@@ -89,7 +89,7 @@ const panel=(t,b,x='')=>`<section class="panel">${t?`<div class="hd"><h2>${t}</h
 const days=d=>Math.round((d-today())/864e5);
 const dueText=d=>{const n=days(d);return`Due ${dshow(d)}, `+(n<0?`${-n} day${n===-1?'':'s'} late`:n===0?'today':n===1?'tomorrow':`in ${n} days`)};
 const limit=(name,spent,lim)=>lim?meter(name,`${peso(spent)} of ${peso(lim)}`,spent/lim,spent>lim?`${peso(spent-lim)} over your limit`:`${peso(lim-spent)} left`,spent>lim?'r':spent>lim*.8?'a':''):'';
-const act=(a,t,s,n='',i='dots')=>`<button class="row" data-open="${a}">${ico(i,1)}<span><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="n">${n}</span></button>`;
+const act=(a,t,s,n='',i='dots')=>`<button class="row" data-open="${a}">${ico(i,'a')}<span><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="n">${n}</span></button>`;
 
 /* Colours stay with the category, whatever period or filter is showing: the seven you spend
    most on overall get one each, and the rest share grey. */
@@ -134,7 +134,7 @@ function chart(id,{pts,series,kind='cols',ref,h=170,hero,sel,label}){
   }
   pts.forEach((q,i)=>{if(q.tick)g+=`<text x="${x(i)}" y="${H-4}" text-anchor="${kind==='line'?(i?i===pts.length-1?'end':'middle':'start'):'middle'}">${esc(q.tick)}</text>`});
   CH[id]={x,y,pts,series,W,L,top,h,kind,at:null};
-  return`<div class="chart" id="${id}" data-chart="${id}" tabindex="0" role="img" aria-label="${esc(label)}. Use the left and right arrow keys to read each value."><svg height="${H}" viewBox="0 0 ${W} ${H}"><line class="hair" y1="${top}" y2="${top+h}" stroke="${hero?'#fff8':'var(--soft)'}" hidden/>${g}<circle class="dot" r="5" fill="#fff" stroke="#1c46c4" stroke-width="2" hidden/></svg><div class="tip" hidden></div></div>`;
+  return`<div class="chart" id="${id}" data-chart="${id}" tabindex="0" role="img" aria-label="${esc(label)}. Use the left and right arrow keys to read each value."><svg height="${H}" viewBox="0 0 ${W} ${H}"><line class="hair" y1="${top}" y2="${top+h}" stroke="${hero?'#fff8':'var(--soft)'}" hidden/>${g}<circle class="dot" r="5" fill="#fff" stroke="var(--h3)" stroke-width="2" hidden/></svg><div class="tip" hidden></div></div>`;
 }
 function point(id,i){
   const c=CH[id],e=$('#'+id);if(!c||!e||i<0||i>=c.pts.length)return;c.at=i;
@@ -178,7 +178,7 @@ const inside=(x,a,b)=>x.d&&x.d>=a&&x.d<b;
 const totals=(a,f)=>{const o=new Map;for(const x of a)o.set(f(x),(o.get(f(x))||0)+worth(x));return[...o].filter(x=>x[1]>.004).sort((a,b)=>b[1]-a[1])};
 function slices(g,k){const s=g.filter(([n])=>hueOf(n,k)).map(([n,v])=>({n,v,c:hueOf(n,k)})).sort((a,b)=>a.c-b.c),r=sum(g.filter(([n])=>!hueOf(n,k)),x=>x[1]);return r>0?[...s,{n:REST,v:r,c:0}]:s}
 
-const G=['#2f7fe6,#14318f','#0c8f77,#0a4f5c','#7a55dc,#3b2396','#c2517f,#6d1f55','#47536b,#1c2435'];
+const G=['var(--h1),var(--h2) 45%,var(--h3)','#0c8f77,#0a4f5c','#7a55dc,#3b2396','#c2517f,#6d1f55','#47536b,#1c2435'];
 const WAL={id:'all'};
 const DRAW={
 home(){
@@ -192,10 +192,11 @@ home(){
   <div class="hero over"><p>Available fund</p><p class="big">${peso(D.fund)}</p><p>${owe>0?left<0?`${peso(-left)} short for your card bills`:`${peso(left)} left after card bills`:D.cards.length?'No card bills waiting':'Cash, GCash and bank'}</p>
   ${chart('c-home',{kind:'line',hero:1,h:76,pts:ds.map((d,i)=>({label:i===13?'Spent today':'Spent '+dshow(d),tick:i===0?dshow(d):i===13?'Today':i===6?dshow(d):''})),series:[{name:'Spent',v}],label:'Daily spending for the last 14 days'})}</div>
   <div class="trio float"><button data-v="income">Money in<b>${peso0(inn)}</b></button><button data-v="spending">Spent<b>${peso0(mo)}</b></button><button data-v="cards">Bills due<b>${peso0(owe)}</b></button></div>
+  ${!LOCK.on&&!recall('nolock')?panel('Protect your entries',`<p class="soft">Lock the app with a passcode${hasFace?` and ${FACE}`:''}.</p><div class="acts"><button class="btn" data-a="lock-on">Set up log-in</button><button class="btn q" data-a="lock-later">Not now</button></div>`):''}
   ${stalest()?panel('Back up your entries','<p class="soft">They’re only on this phone, so save a copy somewhere safe.</p><button class="btn w" data-a="backup">Save a backup</button>'):''}
   ${steps.length?panel('Get started',steps.join('')):''}
   ${panel('Where your money goes',parts.length?donut(parts,null,peso0(mo),LONG[t.getMonth()])+cats.slice(0,3).map(([n,x])=>catRow(n,x,x/sum(cats,c=>c[1]),'cat',true)).join(''):donut([],null,peso(0),LONG[t.getMonth()])+none('Add an expense and it will show up here by category.'),'<button class="lnk" data-v="spending">See more</button>')}
-  ${D.cards.length?panel('Bills to pay',due.length?due.map(b=>`<button class="row" data-pay="${esc(b.c.id)}:${b.k}">${ico('cards',1)}<span><b>${esc(b.c.name)}</b><small>${dueText(b.due)}</small></span><span class="n">${peso(b.left)}<br>${tag(b.status)}</span></button>`).join('')+none('Tap a bill to record a payment.'):none('You’re all paid up.')):''}
+  ${D.cards.length?panel('Bills to pay',due.length?due.map(b=>`<button class="row" data-pay="${esc(b.c.id)}:${b.k}">${ico('cards','a')}<span><b>${esc(b.c.name)}</b><small>${dueText(b.due)}</small></span><span class="n">${peso(b.left)}<br>${tag(b.status)}</span></button>`).join('')+none('Tap a bill to record a payment.'):none('You’re all paid up.')):''}
   ${D.limits[1]?panel(LONG[t.getMonth()]+' limit',gauge(mo/D.limits[1],peso(mo),mo>D.limits[1]?peso(mo-D.limits[1])+' over':`${peso(D.limits[1]-mo)} left of ${peso0(D.limits[1])}`,heat(mo/D.limits[1]))+(D.limits[0]||D.limits[2]?'<div style="height:18px"></div>':'')+limit('Today',td,D.limits[0])+limit('Year '+t.getFullYear(),yr,D.limits[2]),'<button class="lnk" data-open="limits">Change</button>'):D.limits.some(Boolean)?panel('Spending limits',limit('Today',td,D.limits[0])+limit('Year '+t.getFullYear(),yr,D.limits[2])):''}
   ${panel('Latest entries',[...D.exp,...D.cc,...D.inc].sort((a,b)=>N(b.at)-N(a.at)).slice(0,5).map(entry).join('')||none('Tap the plus button to add your first one.'))}</div>`;
 },
@@ -208,7 +209,7 @@ spending(){
   const t1=plus(today(),1),live=S.a<t1&&S.b>t1,pa=shift(sp.range,S.a,-1),pb=live?new Date(Math.min(S.a,plus(pa,Math.round((t1-S.a)/864e5)))):S.a;
   const was=sum(base.filter(x=>inside(x,pa,pb)&&hit(x)),worth),diff=tot-was,word={w:'week',m:'month',y:'year'}[sp.range];
   const vals=S.pts.map(p=>sum(sel.filter(x=>inside(x,p.a,p.b)),worth)),name=sp.pick==null?'':sp.pick===REST?'Everything else':sp.pick;
-  const c=sp.pick==null?1:hueOf(sp.pick,k),lim=sp.src==='exp'&&sp.pick==null?(sp.range==='y'?D.limits[1]:D.limits[0]):0;
+  const c=sp.pick==null?'a':hueOf(sp.pick,k),lim=sp.src==='exp'&&sp.pick==null?(sp.range==='y'?D.limits[1]:D.limits[0]):0;
   const press=(a,v,cur,l)=>`<button data-${a}="${v}" aria-pressed="${v===cur}">${l}</button>`;
   const people=key=>{const o=new Map;for(const x of D.exp)if(x[key]){const id=(x.person||'').trim().toLowerCase(),p=o.get(id)||{n:(x.person||'').trim()||'No name',v:0};p.v+=x[key];o.set(id,p)}return[...o.values()].filter(p=>Math.abs(p.v)>.004).sort((a,b)=>b.v-a.v).map(p=>`<div class="row">${ico('person',key==='owe'?2:3)}<b>${esc(p.n)}</b><span class="n">${peso(p.v)}</span></div>`).join('')||none('Nobody.')};
   const col=S.pts.filter((p,i)=>vals[i]).map(p=>[p.label,peso(vals[S.pts.indexOf(p)])]);
@@ -229,7 +230,7 @@ cards(){
   const b=D.cards.map(c=>bill(c,month));
   const plate=(id,g,n,a,st,l)=>`<button class="plate" data-w="${esc(id)}" style="--g:${g}"><header><span>${esc(n)}</span><span class="chip"></span></header><span><span style="font-size:14px">Total bill</span><span class="amt" style="display:block">${peso(a)}</span><span style="font-size:14px">${l}</span></span></button>`;
   return`<div class="in">${head('Cards')}${stepper(kname(month))}
-  ${D.cards.length?`<div class="wallet" id="wallet" tabindex="0" role="group" aria-label="Your cards">${plate('all','#2f7fe6,#14318f',D.cards.length===1?'All cards':`All ${D.cards.length} cards`,sum(b,x=>x.total),'',`${peso(sum(b,x=>x.left))} still to pay`)}${b.map((x,i)=>plate(x.c.id,G[(i+1)%G.length],x.c.name,x.total,x.status,payable(x)?dueText(x.due):`${x.status}, due ${dshow(x.due)}`)).join('')}</div>
+  ${D.cards.length?`<div class="wallet" id="wallet" tabindex="0" role="group" aria-label="Your cards">${plate('all',G[0],D.cards.length===1?'All cards':`All ${D.cards.length} cards`,sum(b,x=>x.total),'',`${peso(sum(b,x=>x.left))} still to pay`)}${b.map((x,i)=>plate(x.c.id,G[(i+1)%G.length],x.c.name,x.total,x.status,payable(x)?dueText(x.due):`${x.status}, due ${dshow(x.due)}`)).join('')}</div>
   <div class="dots"><button data-w-step="-1" aria-label="Previous card">‹</button><span id="wpos"></span><button data-w-step="1" aria-label="Next card">›</button></div><div id="cd">${cardDetail()}</div>`:`<button class="plate new" data-open="card" style="width:100%;margin-bottom:16px">Add your first card</button>`}</div>`;
 },
 income(){
@@ -250,6 +251,8 @@ setup(){
   return`<div class="in">${head('Set up')}
   ${panel('Your cards',(D.cards.map(c=>act('card:'+esc(c.id),c.name,`Closes on day ${c.stmt}, due on day ${c.due}`,c.limit?peso0(c.limit):'','cards')).join('')||none('No cards yet.'))+'<button class="btn q w" data-open="card" style="margin-top:8px">Add a card</button>')}
   ${panel('Money',act('start','Set my starting balance','What you have now in cash, GCash and bank','','cash')+act('limits','Limits and savings goal',D.limits[1]?`${peso(D.limits[1])} a month`:'Not set yet','','check'))}
+  ${panel('Log-in',LOCK.on?`<p class="soft">The app asks for your passcode when you open it, or after a minute away. Your entries are encrypted on this phone.</p>${hasFace||LOCK.face?`<button class="btn ${LOCK.face?'q':''} w" data-a="${LOCK.face?'face-off':'face-on'}">${LOCK.face?'Turn off':'Turn on'} ${FACE}</button>`:''}<button class="btn q w" data-a="lock-now" style="margin-top:8px">Lock now</button><button class="btn q w" data-a="code-new" style="margin-top:8px">Change passcode</button><button class="btn q w" data-a="lock-off" style="margin-top:8px">Turn off the lock</button>`:`<p class="soft">Lock the app with a passcode${hasFace?` and ${FACE}`:''}, so nobody else can see your entries.</p><button class="btn w" data-a="lock-on">Set a passcode</button>`)}
+  ${panel('Look',`<div class="seg" role="group" aria-label="Light or dark">${[['auto','Automatic'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button data-mode="${v}" aria-pressed="${v===theme.mode()}">${l}</button>`).join('')}</div><p class="soft" style="margin:8px 0 0">Automatic follows your phone’s setting.</p><div class="swatch" role="group" aria-label="Color theme">${theme.COLORS.map(([v,l])=>`<button data-color="${v}" aria-pressed="${v===theme.color()}"><i></i>${l}</button>`).join('')}</div>`)}
   ${panel('Lists',act('lists','Categories and income sources',`${D.cats.length} categories, ${D.sources.length} sources`))}
   ${panel('Backup',`<p class="soft">Your entries are only on this phone. If it’s lost, or you delete the app, a backup is the only way to get them back. ${recall('backup')?'Last backup: '+dshow(day(recall('backup')))+'.':'You haven’t made one yet.'}</p><button class="btn w" data-a="backup">Save a backup</button><label class="btn q w" style="display:grid;place-items:center;margin-top:8px;cursor:pointer;color:var(--ink);font-size:16px" for="restore-file">Restore from a backup<input type="file" id="restore-file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label><button class="btn q w" data-a="csv" style="margin-top:8px">Export for Excel</button><p class="soft" style="margin:12px 0 0">Backup files aren’t locked with a password, so keep them private.</p>`)}
   ${panel('Privacy','<p class="soft">Everything you enter stays on this device. The app has no account and sends nothing to anyone, including the person who shared it with you.</p><button class="btn d w" data-a="erase">Erase everything</button>')}</div>`;
@@ -261,7 +264,7 @@ function cardDetail(){
   const ks=Array.from({length:6},(_,i)=>month-5+i),v=ks.map(k=>sum(list,x=>Math.max(0,bill(x.c,k).total)));
   return`${panel('Credit used',(lim?gauge(u,(u*100).toFixed(1)+'%',`${peso0(Math.max(0,tot))} of ${peso0(lim)}`,heat(u,AMBER,RED)):none('Add a credit limit to see this.'))+`<div class="trio" style="margin-top:18px"><span>Paid<b>${peso0(sum(list,x=>x.paid))}</b></span><span>Still to pay<b>${peso0(sum(list,x=>x.left))}</b></span><span>${one?'Share of cards':'New charges'}<b>${one?(ch&&one.charges>0?Math.round(one.charges/ch*100)+'%':'0%'):peso0(sum(list,x=>x.charges))}</b></span></div>${one?`${one.carry>0?`<p class="soft" style="margin-top:14px">Includes ${peso(one.carry)} unpaid from before.</p>`:''}${one.note?`<p style="margin-top:14px">${esc(one.note)}</p>`:''}<div class="acts">${payable(one)?`<button class="btn" data-pay="${esc(one.c.id)}:${one.k}">Record payment</button>`:''}<button class="btn q" data-note="${esc(one.c.id)}:${one.k}">${one.note?'Edit note':'Add note'}</button><button class="btn q" data-open="card:${esc(one.c.id)}">Edit card</button></div>`:''}`,one?tag(one.status):'')}
   ${one?'':panel('Bills by card',b.map(x=>`<button class="row" data-w="${esc(x.c.id)}">${ico('cards',hueOf(x.c.name,'cc'))}<span><b>${esc(x.c.name)}</b><small>${payable(x)?dueText(x.due):'Due '+dshow(x.due)}</small></span><span class="n">${peso(x.total)}<br>${tag(x.status)}</span></button>`).join('')+'<button class="btn q w" data-open="card" style="margin-top:8px">Add a card</button>')}
-  ${panel('Last six bills',chart('c-cd',{pts:ks.map(k=>({label:kname(k),tick:MON[k%12]})),sel:5,series:[{name:'Bill',c:'var(--c1)',v}],h:110,label:'Total bill for six months'})+table(['Bill','Total'],ks.map((k,i)=>[kname(k),peso(v[i])])))}
+  ${panel('Last six bills',chart('c-cd',{pts:ks.map(k=>({label:kname(k),tick:MON[k%12]})),sel:5,series:[{name:'Bill',c:'var(--ca)',v}],h:110,label:'Total bill for six months'})+table(['Bill','Total'],ks.map((k,i)=>[kname(k),peso(v[i])])))}
   ${panel(one?'On this bill':'On these bills',entries(D.cc.filter(x=>x.k===month&&(!one||x.card===one.c.id)),'No card transactions on this month’s bill.'))}`;
 }
 const wpos=()=>{const w=$('#wallet'),e=$('#wpos');if(!w||!e)return;const i=[...w.children].findIndex(c=>c.dataset.w===WAL.id);e.textContent=`${i+1} of ${w.children.length}`};
@@ -270,7 +273,7 @@ function rest(){ // leave each chart showing one useful value
   if($('#c-home')){const v=CH['c-home'].series[0].v,m=Math.max(...v);if(m>0)point('c-home',v.lastIndexOf(m))}
 }
 function draw(top){
-  drawNav();if(!D)return;paint();
+  if(PAD)return;drawNav();if(!D)return;paint();
   const m=$('#main'),y=m.scrollTop,open=[...m.querySelectorAll('details')].map(d=>d.open);m.innerHTML=DRAW[view]()+'<div class="end"></div>';
   if(!top)m.querySelectorAll('details').forEach((d,i)=>d.open=!!open[i]);
   m.scrollTop=top?0:y;wgo(WAL.id,false);wpos();rest();
@@ -332,7 +335,7 @@ function drawForm(){
   if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=y;
 }
 function openForm(f){F=f;drawForm();if(f.isNew&&!f.pay)$('#f-amount,#f-name')?.focus()}
-function closeForm(){F=null;saving=false;if($('#dlg').open)$('#dlg').close()}
+function closeForm(){rawKey=null;F=null;saving=false;if($('#dlg').open)$('#dlg').close()}
 const say=t=>{const p=$('#err');if(p){p.textContent=t;p.hidden=false;p.scrollIntoView({block:'nearest'})}};
 const T=s=>String(s??'').trim();
 // Returns the document to save, or a sentence saying what to fix.
@@ -357,7 +360,7 @@ function pack(){
   if(k==='lists'){const l=s=>[...new Set(T(s).split('\n').map(T).filter(Boolean))].slice(0,40);const c=l(v.cats),s=l(v.sources);return c.length&&s.length?{t:'options',cats:c,sources:s}:'Keep at least one category and one source.'}
   if(k==='note')return{t:'note',card:F.card,k:F.k,text:T(v.notes)};
 }
-const why=e=>e?.code==='quota_exceeded'?'This phone’s storage is full. Free up some space, then try again.':'That didn’t save. Close the app, open it again and retry.';
+const why=e=>e?.code==='locked'?'The app was locked in another window. Close it and open it again.':e?.code==='quota_exceeded'?'This phone’s storage is full. Free up some space, then try again.':'That didn’t save. Close the app, open it again and retry.';
 const timed=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no({code:'slow'}),15000))]);
 const lock=(yes,id,t)=>{saving=yes;for(const b of document.querySelectorAll('#dlg .btn'))b.disabled=yes;const b=$(id);if(b)b.textContent=t};
 const write=async(id,d)=>{const r=col.doc(id);if(id==='options'&&(await r.get()).exists)return r.update(d);return r.set(d)};
@@ -396,9 +399,14 @@ document.addEventListener('click',e=>{
   if(d.plus&&F){F.v.amount=String(r2((typed(F.v.amount)||0)+ +d.plus));$('#f-amount').value=F.v.amount;return}
   if(d.a==='retry')return boot();
   if(d.a==='close')return saving||closeForm();
+  if(d.mode){theme.setMode(d.mode);return draw()}
+  if(d.color){theme.setColor(d.color);return draw()}
   if(d.a==='browser'){keep('browser','1');return boot()}
+  if(d.a==='wipe')return wipe();
+  if(d.n)return key(d.n);
+  if(ACT[d.a])return ACT[d.a]();
   if(!D)return;
-  if(d.a==='backup')return backup();if(d.a==='restore')return restore();if(d.a==='erase')return askWipe();if(d.a==='wipe')return wipe();
+  if(d.a==='backup')return backup();if(d.a==='restore')return restore();if(d.a==='erase')return askWipe();
   if(b.id==='add')return openForm(blankForm(view==='cards'||(view==='spending'&&sp.src==='cc')?'cc':view==='income'?'inc':'exp',view==='cards'&&WAL.id!=='all'?{card:WAL.id}:{}));
   if(d.v)return go(d.v);
   if(d.m){month+=+d.m;more=30;return draw()}
@@ -444,9 +452,88 @@ function boot(){
   // On iPhone the Home Screen app has its own storage, so entries typed in Safari would not move into it.
   if(iPhone&&!installed()&&!recall('browser')){
     $('nav').hidden=true;$('#main').innerHTML=`<div class="in msg"><img src="icons/icon-192.png" alt=""><h1 style="margin-bottom:10px">Install Bills tracker</h1><p>Add it to your Home Screen first, so your entries are kept in the app.</p><ol class="how"><li>Open this page in <b>Safari</b>.</li><li>Tap the three dots or the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, keep <b>Open as Web App</b> on, then tap <b>Add</b>.</li><li>Open <b>Bills</b> once while you still have internet. After that it works offline.</li></ol><button class="btn q" data-a="browser">Use it in the browser instead</button></div>`;return}
-  $('nav').hidden=false;col=store.col;dl=store;
-  sub=col.onSnapshot(s=>{sure=true;D=build(s.docs);draw();if(held){F=held;held=null;drawForm()}},()=>screen('Can’t open your data','This browser isn’t letting the app save on this device. Turn off private browsing, then try again.',1));
+  enter();
 }
+const cant=()=>{$('nav').hidden=true;screen('Can’t open your data','This browser isn’t letting the app save on this device. Turn off private browsing, then try again.',1)};
+async function enter(){
+  let g;try{g=await store.guard.status()}catch{return cant()}
+  LOCK=g;if(!g.open)return logIn();
+  hasFace=await store.guard.canFace();
+  PAD=null;$('nav').hidden=false;col=store.col;dl=store;sub?.();
+  sub=col.onSnapshot(s=>{if(PAD)return;sure=true;D=build(s.docs);draw();if(held){F=held;held=null;drawForm()}},e=>e?.code==='locked'?enter():cant());
+}
+/* ---------- log-in ---------- */
+let LOCK={},PAD=null,hasFace=false,away=0;
+const FACE=iPhone?'Face ID':'fingerprint or face unlock',LEN=6;
+// One passcode screen. done(code) gives back a sentence when something is wrong.
+function pad(o){
+  PAD={code:'',busy:false,...o};sub?.();sub=null;D=null;$('nav').hidden=true;$('#toast').hidden=true;if(dlg.open)dlg.close();
+  const k=n=>`<button data-n="${n}">${n}</button>`;
+  $('#main').innerHTML=`<div class="in pad"><img src="icons/icon-192.png" alt=""><h1>${esc(o.title)}</h1><p id="pad-t">${esc(o.text||'')}</p><div class="pin" id="pin" role="img"></div><p class="err" id="pad-e" role="alert"></p>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(k).join('')}${o.face?`<button data-a="face" class="sm">${iPhone?'Face ID':'Unlock'}</button>`:'<span></span>'}${k(0)}<button data-n="back" class="sm" aria-label="Delete last number">Delete</button></div>
+  ${o.cancel?'<button class="lnk" data-a="pad-x" style="margin:14px auto 0">Cancel</button>':''}${o.forgot?'<button class="lnk" data-a="forgot" style="margin:14px auto 0">Forgot passcode?</button>':''}</div>`;
+  $('#main').scrollTop=0;pins();
+}
+function pins(){const e=$('#pin');if(!e||!PAD)return;e.innerHTML=Array.from({length:LEN},(_,i)=>`<i class="${i<PAD.code.length?'on':''}"></i>`).join('');e.setAttribute('aria-label',`${PAD.code.length} of ${LEN} numbers entered`)}
+async function key(n){
+  const p=PAD;if(!p||p.busy)return;
+  if(n==='back')p.code=p.code.slice(0,-1);else if(p.code.length<LEN)p.code+=n;
+  $('#pad-e').textContent='';pins();if(p.code.length<LEN)return;
+  p.busy=true;let bad;try{bad=await p.done(p.code)}catch(e){bad=e?.code==='busy'?'Another window changed something. Try again.':'That didn’t work. Try again.'}
+  if(PAD!==p)return;p.busy=false;p.code='';pins();if(bad)$('#pad-e').textContent=bad;
+}
+// Slows down guessing: after five wrong tries, each new one has a longer wait.
+const tries=()=>+recall('tries')||0,waitLeft=()=>Math.min(9e5,Math.ceil(((+recall('until')||0)-Date.now())/1000)*1000);
+async function good(code){
+  if(waitLeft()>0){const s=waitLeft()/1000;return{bad:`Too many tries. Wait ${s>60?Math.ceil(s/60)+' minutes':s+' seconds'}.`}}
+  const raw=await store.guard.check(code);
+  if(raw){keep('tries','0');return{raw}}
+  const n=tries()+1;keep('tries',String(n));if(n>=5)keep('until',String(Date.now()+Math.min(9e5,3e4*2**(n-5))));
+  return{bad:n>=5?'Wrong passcode. Wait a little before trying again.':'Wrong passcode. Try again.'};
+}
+function logIn(){
+  pad({title:'Welcome back',text:'Enter your passcode',face:LOCK.face,forgot:1,done:async c=>{const g=await good(c);if(g.bad)return g.bad;await store.guard.enter(g.raw);enter()}});
+  if(LOCK.face&&!document.hidden)faceIn(true);
+}
+let facing=false;
+async function faceIn(quiet){
+  if(facing||!PAD?.face)return;facing=true;const p=PAD;
+  try{await store.guard.enterFace();keep('tries','0');if(PAD===p)enter()}
+  catch(e){if(!quiet&&PAD===p)$('#pad-e').textContent=e?.name==='NotAllowedError'?`${iPhone?'Face ID':'That'} was cancelled. Try again or use your passcode.`:`${iPhone?'Face ID':'That'} didn’t work. Use your passcode.`}
+  finally{facing=false}
+}
+const after=t=>{enter().then(()=>toast(t))};
+function newCode(title,then){
+  pad({title,text:'Choose 6 numbers you’ll remember',cancel:1,done:async a=>{
+    if(/^(\d)\1+$/.test(a)||'0123456789 9876543210'.includes(a))return'That’s too easy to guess. Choose another.';
+    pad({title:'Enter it again',text:'To make sure it’s right',cancel:1,done:async b=>{if(a!==b){newCode(title,then);$('#pad-e').textContent='Those didn’t match. Start again.';return}return then(a)}})}});
+}
+const confirmCode=(title,then)=>pad({title,text:'Enter your current passcode',cancel:1,done:async c=>{const g=await good(c);return g.bad||then(g.raw)}});
+const sheet=(h,p,btn,a,x='')=>{dlg.innerHTML=`<form><header><h2 id="dlg-h">${h}</h2><button type="button" data-a="close">Cancel</button></header>${p}<button type="button" class="btn ${x}" data-a="${a}">${btn}</button></form>`;if(!dlg.open)dlg.showModal()};
+let rawKey=null; // held only between setting a passcode and the Face ID question
+const ACT={
+  'lock-on'(){sheet('Lock the app',`<p>You’ll choose a 6-number passcode${hasFace?`, then you can add ${FACE}`:''}. Your entries will be encrypted on this phone.</p><p><b>There’s no way to recover a forgotten passcode.</b> You’d have to erase the app and restore a backup, so save a backup first and keep it somewhere private.</p><button type="button" class="btn q" data-a="backup">Save a backup</button>`,'Choose a passcode','lock-go')},
+  'lock-go'(){newCode('Choose a passcode',async a=>{const raw=await store.guard.create(a);keep('tries','0');await enter();if(hasFace){rawKey=raw;sheet(`Use ${FACE} too?`,`<p>Open the app with ${FACE} instead of typing your passcode. ${iPhone?'Your iPhone will ask to save a passkey for Bills tracker. That’s how the app uses Face ID.':'Your device will ask to save a passkey for Bills tracker.'}</p>`,`Turn on ${FACE}`,'face-go')}else toast('The app is locked with your passcode')})},
+  async 'face-go'(){const raw=rawKey;rawKey=null;if(!raw)return closeForm();
+    try{await store.guard.addFace(raw);closeForm();LOCK.face=true;draw();toast(`${iPhone?'Face ID':'Unlocking'} is on`)}
+    catch(e){closeForm();toast(e?.code==='unsupported'||e?.name==='NotSupportedError'?`This device can’t use ${FACE} here. Your passcode still works.`:`${iPhone?'Face ID':'That'} wasn’t turned on. You can try again in Set up.`)}},
+  'face-on'(){confirmCode(`Turn on ${FACE}`,async raw=>{await enter();rawKey=raw;sheet(`Turn on ${FACE}`,`<p>Your ${iPhone?'iPhone':'device'} will ask to save a passkey for Bills tracker. That’s how the app uses ${FACE}.</p>`,'Continue','face-go')})},
+  async 'face-off'(){try{await store.guard.dropFace();LOCK.face=false;draw();toast('Turned off. Use your passcode to open the app.')}catch{toast('That didn’t change. Try again.')}},
+  'code-new'(){confirmCode('Change passcode',raw=>{newCode('Choose a new passcode',async a=>{await store.guard.change(raw,a);after('Passcode changed')})})},
+  'lock-off'(){confirmCode('Turn off the lock',async()=>{await store.guard.off();after('The lock is off')})},
+  'lock-now'(){shut()},
+  'lock-later'(){keep('nolock','1');draw()},
+  face(){faceIn()},
+  'pad-x'(){enter()},
+  forgot(){sheet('Forgot your passcode?','<p>Your entries are encrypted, so nobody can open them without it, including whoever shared this app with you.</p><p>You can erase everything on this phone and start again. If you saved a backup, you can restore it afterwards.</p>','Erase and start again','forgot-2','d')},
+  'forgot-2'(){sheet('Erase everything?','<p>This removes every entry, card and setting from this phone. It can’t be undone unless you have a backup.</p>','Erase everything','wipe','d')}
+};
+function shut(){if(!LOCK.on||PAD)return;if(F&&!saving)held=F;F=null;saving=false;rawKey=null;pending=null;store.guard.close();LOCK={...LOCK,open:false};logIn()}
+document.addEventListener('visibilitychange',()=>{
+  document.documentElement.classList.toggle('cover',document.hidden&&!!LOCK.on);
+  if(document.hidden)away=Date.now();else if(LOCK.on&&LOCK.open&&away&&Date.now()-away>6e4)shut();
+});
+document.addEventListener('keydown',e=>{if(!PAD||dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('back')});
 /* ---------- backup ---------- */
 const FIELD={exp:{date:'d',amount:'n',type:ETYPE,desc:'s',notes:'s',cat:'s',paid:'s',person:'s',at:'n'},cc:{date:'d',amount:'n',type:CTYPE,desc:'s',notes:'s',cat:'s',card:'s',at:'n'},inc:{date:'d',amount:'n',type:ITYPE,desc:'s',notes:'s',source:'s',acc:'s',client:'s',at:'n'},card:{name:'s',limit:'n',stmt:'m',due:'m',opening:'n',since:'i',at:'n'},note:{card:'s',k:'i',text:'s'},options:{limits:'N',saved:'n',goal:'n',cats:'S',sources:'S'}};
 // A restored file could come from anywhere, so keep only known fields of the right kind.
@@ -462,10 +549,11 @@ function clean(d){
 async function backup(){
   try{const a=await store.all();
     await store.save({filename:`bills-tracker-backup-${iso(today())}.json`,data:JSON.stringify({app:'bills-tracker',version:1,saved:new Date().toISOString(),docs:Object.fromEntries(a)})});
-    keep('backup',iso(today()));toast('Backup ready. Keep it somewhere safe.');draw()}catch(e){if(e?.name!=='AbortError')toast('The backup wasn’t saved.')}
+    keep('backup',iso(today()));toast('Backup ready. Keep it somewhere safe.');const b=dlg.open&&dlg.querySelector('[data-a=backup]');if(b)b.textContent='Backup saved';draw()}catch(e){if(e?.name!=='AbortError')toast('The backup wasn’t saved.')}
 }
 let pending=null;
 async function readBackup(file){
+  if(!D)return;
   try{
     if(file.size>5e7)throw 0;
     const j=JSON.parse(await file.text());if(j.app!=='bills-tracker'||typeof j.docs!=='object'||!j.docs)throw 0;
@@ -475,13 +563,17 @@ async function readBackup(file){
     dlg.innerHTML=`<form><header><h2 id="dlg-h">Restore this backup?</h2><button type="button" data-a="close">Cancel</button></header><p>It has ${n} ${n===1?'entry':'entries'} and ${c} ${c===1?'card':'cards'}. They’ll be added to what’s on this phone. Anything that’s in both will be set to how it is in the backup.</p>${bad?`<p class="soft">${bad} damaged or unknown ${bad===1?'item':'items'} will be left out.</p>`:''}<button type="button" class="btn" data-a="restore">Restore</button></form>`;dlg.showModal();
   }catch{toast('That isn’t a Bills tracker backup file.')}
 }
-async function restore(){const p=pending;pending=null;closeForm();if(!p)return;try{await store.putAll(p);toast('Backup restored')}catch{toast('That didn’t restore. Nothing was changed.')}}
+async function restore(){const p=pending;pending=null;closeForm();if(!p)return;try{if(!D)throw 0;await store.putAll(p);toast('Backup restored')}catch{toast('That didn’t restore. Nothing was changed.')}}
 function askWipe(){dlg.innerHTML='<form><header><h2 id="dlg-h">Erase everything?</h2><button type="button" data-a="close">Cancel</button></header><p>This removes every entry, card and setting from this device. It can’t be undone unless you have a backup.</p><button type="button" class="btn d" data-a="wipe">Erase everything</button></form>';dlg.showModal()}
-async function wipe(){closeForm();try{await store.clear();toast('Everything was erased')}catch{toast('That didn’t erase. Try again.')}}
+async function wipe(){closeForm();held=null;try{await store.clear();keep('tries','0');keep('until','0');keep('backup','');await enter();toast('Everything was erased')}catch{toast('That didn’t erase. Try again.')}}
 const stalest=()=>{const n=D.exp.length+D.cc.length+D.inc.length,b=day(recall('backup'));return n>=10&&(!b||days(b)<=-30)};
 $('#main').addEventListener('change',e=>{if(e.target.id==='restore-file'){const f=e.target.files[0];e.target.value='';if(f)readBackup(f)}});
 let held=null;
 {const h=location.hash.slice(1);if(VIEWS.includes(h))view=h}
 boot();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){
+  const had=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>toast('The app was updated.','Show it',()=>location.reload()),{once:true});
+}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
 }
