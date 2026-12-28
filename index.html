@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- The app may only load from, and talk to, its own site. Entries cannot be sent anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self';font-src 'self';connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bills tracker</title>
+<meta name="description" content="Track card bills, spending, income and savings. Works offline and keeps your entries on your device.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bills">
+<meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c1017" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="main"><div class="in msg"><h1>Bills tracker</h1></div></main>
+<nav aria-label="Sections"><div id="nav"></div></nav>
+<dialog id="dlg" aria-labelledby="dlg-h"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
