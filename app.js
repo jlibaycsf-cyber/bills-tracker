@@ -432,7 +432,7 @@ function tourEnd(){keep('tour','1');tour.close();if(!PAD&&D)go('home')}
 tour.addEventListener('cancel',e=>{e.preventDefault();tourEnd()});
 addEventListener('resize',()=>tourPlace());
 // People opening the app for the first time get the tour on its own
-function firstTour(){if(!recall('tour')&&!D.started&&!D.cards.length&&!D.exp.length&&!dlg.open&&!tour.open){view='home';tourAt(0)}}
+function firstTour(){if(D&&!PAD&&!F&&!recall('tour')&&!D.started&&!D.cards.length&&!D.exp.length&&!dlg.open&&!tour.open){view='home';tourAt(0)}}
 
 /* ---------- events ---------- */
 function go(v){view=v;more=30;if(v!=='setup')try{history.replaceState(null,'','#'+v)}catch{}draw(true)}
@@ -496,7 +496,7 @@ function boot(){
   sub?.();sub=null;
   // On iPhone the Home Screen app has its own storage, so entries typed in Safari would not move into it.
   if(iPhone&&!installed()&&!recall('browser')){
-    $('nav').hidden=true;$('#main').innerHTML=`<div class="in msg"><img src="icons/icon-192.png" alt=""><h1 style="margin-bottom:10px">Install Bills tracker</h1><p>Add it to your Home Screen first, so your entries are kept in the app.</p><ol class="how"><li>Open this page in <b>Safari</b>.</li><li>Tap the three dots or the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, keep <b>Open as Web App</b> on, then tap <b>Add</b>.</li><li>Open <b>Bills</b> once while you still have internet. After that it works offline.</li></ol><button class="btn q" data-a="browser">Use it in the browser instead</button></div>`;return}
+    $('nav').hidden=true;$('#main').innerHTML=`<div class="in msg"><img src="icons/logo-192.png" alt=""><h1 style="margin-bottom:10px">Install Bills tracker</h1><p>Add it to your Home Screen first, so your entries are kept in the app.</p><ol class="how"><li>Open this page in <b>Safari</b>.</li><li>Tap the three dots or the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, keep <b>Open as Web App</b> on, then tap <b>Add</b>.</li><li>Open <b>Bills</b> once while you still have internet. After that it works offline.</li></ol><button class="btn q" data-a="browser">Use it in the browser instead</button></div>`;return}
   enter();
 }
 const cant=()=>{$('nav').hidden=true;screen('Can’t open your data','This browser isn’t letting the app save on this device. Turn off private browsing, then try again.',1)};
@@ -505,7 +505,7 @@ async function enter(){
   LOCK=g;if(!g.open)return logIn();
   hasFace=await store.guard.canFace();
   PAD=null;$('nav').hidden=false;col=store.col;dl=store;sub?.();
-  sub=col.onSnapshot(s=>{if(PAD)return;sure=true;D=build(s.docs);draw();if(tour.open)tourPlace();else if(!held)firstTour();if(held){F=held;held=null;drawForm()}},e=>e?.code==='locked'?enter():cant());
+  sub=col.onSnapshot(s=>{if(PAD)return;sure=true;D=build(s.docs);draw();if(tour.open)tourPlace();else if(!held)setTimeout(firstTour,Math.max(0,1300-performance.now()));if(held){F=held;held=null;drawForm()}},e=>e?.code==='locked'?enter():cant());
 }
 /* ---------- log-in ---------- */
 let LOCK={},PAD=null,hasFace=false,away=0;
@@ -514,7 +514,7 @@ const FACE=iPhone?'Face ID':'fingerprint or face unlock',LEN=6;
 function pad(o){
   PAD={code:'',busy:false,...o};sub?.();sub=null;D=null;$('nav').hidden=true;$('#toast').hidden=true;if(tour.open)tour.close();if(dlg.open)dlg.close();
   const k=n=>`<button data-n="${n}">${n}</button>`;
-  $('#main').innerHTML=`<div class="in pad"><img src="icons/icon-192.png" alt=""><h1>${esc(o.title)}</h1><p id="pad-t">${esc(o.text||'')}</p><div class="pin" id="pin" role="img"></div><p class="err" id="pad-e" role="alert"></p>
+  $('#main').innerHTML=`<div class="in pad"><img src="icons/logo-192.png" alt=""><h1>${esc(o.title)}</h1><p id="pad-t">${esc(o.text||'')}</p><div class="pin" id="pin" role="img"></div><p class="err" id="pad-e" role="alert"></p>
   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(k).join('')}${o.face?`<button data-a="face" class="sm">${iPhone?'Face ID':'Unlock'}</button>`:'<span></span>'}${k(0)}<button data-n="back" class="sm" aria-label="Delete last number">Delete</button></div>
   ${o.cancel?'<button class="lnk" data-a="pad-x" style="margin:14px auto 0">Cancel</button>':''}${o.forgot?'<button class="lnk" data-a="forgot" style="margin:14px auto 0">Forgot passcode?</button>':''}</div>`;
   $('#main').scrollTop=0;pins();

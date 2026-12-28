@@ -159,3 +159,8 @@ textarea{padding:12px;line-height:1.5;resize:vertical}
 #tour h2{margin:2px 0 6px;font-size:20px}#tour p{margin:0;font-size:16px}#tour .soft{font-size:13px;font-weight:600}
 #tour footer{display:flex;gap:8px;align-items:center;margin-top:16px}#tour footer .lnk{margin:0 auto 0 0;padding-right:12px}
 .bal,.top,.sub{color:light-dark(var(--ink),#fff)}.bal p:not(.big){font-weight:600}
+/* logo shown for a moment on opening; it fades by itself and never blocks a tap */
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;pointer-events:none;background:linear-gradient(var(--glow),var(--bg) 75%);animation:splash .35s ease .85s forwards}
+#splash img{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 40px #0a143a40}#splash b{font-size:24px;font-weight:800}
+@keyframes splash{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
